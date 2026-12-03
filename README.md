@@ -7,7 +7,7 @@ fase 4 programacion trabajo en grupo
   **métodos**
     __init__ : costructor de clase
     añadir_Articulo
-    liminar_articulo
+    eliminar_articulo
     buscar_ articulo
     mostrar_info 
 
@@ -62,5 +62,75 @@ fase 4 programacion trabajo en grupo
 
 class servicio:
     def __init__(self, servicio):
-    self.servicio = servicio
-    self.articulos = º
+       self.servicio = servicio
+       self.articulos = []
+
+    def añadir_articulo(self, articulo):
+        self.articulos.append(articulo)
+        print(f"articulo {articulo.nombre} añadido al sofware FJ en {self.servicio}.") 
+        
+    def eliminar_articulo(self, articulo)
+        self.articulos.remove(articulo)
+        print(f"articulo {articulo.nombre} eliminado del sofware FJ en {self.servicio}.") 
+
+    def buscar_articulo(self, tipo=none, precio_max=none):
+        resultados = []
+        for articulo in self.articulos: 
+            if (tipo is none or articulo.tipo == tipo) and (precio_max is none or articulo.precio <= precio_max): 
+               resultados.append(articulo)
+        return resultados 
+
+    def mostrar_info(self):
+        return f"servicio {self.servicio}"
+
+class articulo: 
+    def __init__(self, nombre, tipo, precio):
+       self.nombre = nombre
+       self.tipo = tipo 
+       self.precio = precio 
+       self.disponible = true 
+
+    def actualizar_disponibilidad(self, disponible):
+       self.disponible = disponible 
+       estado = "disponible" if disponible else "no disponible"
+       print(f"articulo {self.nombre} ahora esta {estado}")
+
+    def mostrar_info(self):
+       return f"ariculo {self.nombre}, tipo: {self.tipo}, precio: {self.precio} por hora" 
+
+class reserva:
+   def __init__(self, id_reserva, articulo, cliente, hora_inicio, hora_terminacion):
+      self.id_reserva = id_reserva
+      self.articulo = articulo
+      self.cliente = cliente
+      self.hora_inicio = hora_inicio
+      self.hora_terminacion = hora_terminacion 
+
+   def modificar_reserva(self, nueva_hora_inicio, nueva_hora_terminacion):
+      self.hora_inicio = nueva_hora_inicio
+      self.hora_terminacion = nueva_hora_terminacion
+      print(f"""reserva {self.id_reserva} modificada para el periodo {self.hora_inicio} a {self.hora_terminacion}.""") 
+
+   def cancelar_reserva(self):
+      self.estado = "cancelada"
+      print(f"reserva {self.id_reserva} cancelada. ")
+
+class cliente: 
+   def __init__(self, id_cliente, nombre_apellido, email):
+       self.id_cliente = id_cliente
+       self.nombre_apellido = nombre_apellido
+       self.email = email 
+       self.reservas = [] 
+
+    def realizar_reserva(self, reserva): 
+       self.reservas.append(reserva)
+       reserva.estado = "confirmada" 
+       print(f"""reserva {reserva.id_reserva} realizada por {self.nombre_apellido} para el articulo {reserva.articulo.nombre}.""")
+
+    def cancelar_reserva(self, reserva): 
+       if reserva in self.reservas: 
+          reserva.cancelar_reserva()
+          self.reservas.remove(reserva) 
+       
+       
+    
