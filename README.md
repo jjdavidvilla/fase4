@@ -73,10 +73,10 @@ class servicio:
         self.articulos.remove(articulo)
         print(f"articulo {articulo.nombre} eliminado del sofware FJ en {self.servicio}.") 
 
-    def buscar_articulo(self, tipo=none, precio_max=none):
+    def buscar_articulo(self, tipo=None, precio_max=none):
         resultados = []
         for articulo in self.articulos: 
-            if (tipo is none or articulo.tipo == tipo) and (precio_max is none or articulo.precio <= precio_max): 
+            if (tipo is none or articulo.tipo == tipo) and (precio_max is None or articulo.precio <= precio_max): 
                resultados.append(articulo)
         return resultados 
 
@@ -152,7 +152,7 @@ class sistemareservas:
       self.clientes.remove(cliente)
       print(f"cliente {cliente.nombre_apellido} eliminado en el sistema.")
 
-   def buscar_servicio(self, nombre=none):
+   def buscar_servicio(self, nombre=None):
       resultados =[]
       for servicio in self.servicios:
          if(nombre is none or servicio.nombre == nombre): 
@@ -190,12 +190,193 @@ class sistemareservas:
     servicio1.añadir_articulo(articulo5)
 
     servicio2.articulos 
-    articulo1 = articulo("", "premium", 100000)
-    articulo2 = articulo("sala de eventos", "medio", 80000)
-    articulo3 = articulo("sala de eventos", "basico", 60000)
-    articulo4 = articulo("sala de descanso", "premium", 90000)
-    articulo5 = articulo("sala de descanso", "medio", 60000)
-  
     
-     
-     
+    equipo1 = Articulo("Proyector 4K", "personalizado", 45000)
+    equipo2 = Articulo("Portátil corporativo", "simple", 60000)
+    equipo3 = Articulo("portatil Mac", "personalizado", 75000)
+    equipo4 = Articulo("impresora cartucho", "simple", 30000)
+    equipo5 = articulo("impresora laser", "medio", 40000)
+
+    servicio2.añadir_articulo(equipo1)
+    servicio2.añadir_articulo(equipo2)
+    servicio2.añadir_articulo(equipo3)
+    servicio2.añadir_articulo(equipo4)
+    servicio2.añadir_articulo(equipo5)   
+
+    servicio1.articulos 
+    asesoria1 = articulo("asesoria empresarial", "premium", 100000)
+    asesoria2 = articulo("asesoria laboral", "medio", 80000)
+    asesoria3 = articulo("asesoria educativa", "basico", 60000)
+    asesoria4 = articulo("asesoria judicial", "premium", 90000)
+    
+
+    servicio3.añadir_articulo(asesoria1)
+    servicio3.añadir_articulo(asesoria2)
+    servicio3.añadir_articulo(asesoria3)
+    servicio3.añadir_articulo(asesoria4)
+
+
+    def mostrar_menu():
+    print("\n=== SISTEMA DE RESERVAS - SOFTWARE FJ ===")
+    print("1. Listar servicios y artículos")
+    print("2. Buscar artículos por tipo y/o precio máximo")
+    print("3. Registrar nuevo cliente")
+    print("4. Realizar una reserva")
+    print("5. Modificar horario de una reserva")
+    print("6. Cancelar una reserva")
+    print("7. Listar todas las reservas")
+    print("0. Salir")
+
+
+def seleccionar_articulo(sistema):
+    articulos_disponibles = []
+    indice = 1
+    for serv in sistema.servicios:
+        for art in serv.articulos:
+            articulos_disponibles.append((serv, art))
+            estado = "Disponible" if art.disponible else "No disponible"
+            print(
+                f"  {indice}. [{serv.nombre}] {art.nombre} "
+                f"({art.tipo}) - ${art.precio}/h [{estado}]"
+            )
+            indice += 1
+
+    if not articulos_disponibles:
+        print("No hay artículos registrados.")
+        return None
+
+    try:
+        opcion = int(input("Selecciona el número del artículo: "))
+        if 1 <= opcion <= len(articulos_disponibles):
+            return articulos_disponibles[opcion - 1][1]
+    except ValueError:
+        pass
+    print("Selección inválida.")
+    return None
+
+
+def buscar_cliente_por_id(sistema, id_cliente):
+    for cli in sistema.clientes:
+        if cli.id_cliente == id_cliente:
+            return cli
+    return None
+
+
+def ejecutar_menu(sistema):
+    contador_reservas = 2
+
+    while True:
+        mostrar_menu()
+        opcion = input("Elige una opción: ").strip()
+
+        if opcion == "1":
+            for serv in sistema.servicios:
+                print(f"\n--- {serv.mostrar_info()} ---")
+                for art in serv.articulos:
+                    print("  *", art.mostrar_info())
+
+        elif opcion == "2":
+            tipo = input("Tipo (deja vacío para cualquiera): ").strip() or None
+            precio_str = input("Precio máximo por hora (deja vacío para cualquiera): ").strip()
+            precio_max = None
+            if precio_str:
+                try:
+                    precio_max = float(precio_str)
+                except ValueError:
+                    print("Precio inválido; se ignorará el filtro de precio.")
+
+            encontrados = []
+            for serv in sistema.servicios:
+                for art in serv.buscar_articulo(tipo=tipo, precio_max=precio_max):
+                    encontrados.append((serv.nombre, art))
+
+            if not encontrados:
+                print("No se encontraron artículos con esos filtros.")
+            else:
+                print("\nResultados de búsqueda:")
+                for nombre_serv, art in encontrados:
+                    print(f"  - [{nombre_serv}] {art.mostrar_info()}")
+
+        elif opcion == "3":
+            id_cli = input("ID del cliente (ej. C02): ").strip()
+            if buscar_cliente_por_id(sistema, id_cli):
+                print("Ya existe un cliente con ese ID.")
+                continue
+            nombre = input("Nombre y apellido: ").strip()
+            email = input("Correo electrónico: ").strip()
+            nuevo_cliente = Cliente(id_cli, nombre, email)
+            sistema.registrar_cliente(nuevo_cliente)
+
+        elif opcion == "4":
+            if not sistema.clientes:
+                print("Primero registra al menos un cliente.")
+                continue
+            id_cli = input("ID del cliente: ").strip()
+            cliente = buscar_cliente_por_id(sistema, id_cli)
+            if not cliente:
+                print("Cliente no encontrado.")
+                continue
+
+            articulo = seleccionar_articulo(sistema)
+            if not articulo:
+                continue
+
+            hora_inicio = input("Hora de inicio (ej. 14:00): ").strip()
+            hora_fin = input("Hora de terminación (ej. 16:00): ").strip()
+            id_res = f"R{contador_reservas:02d}"
+            contador_reservas += 1
+
+            nueva_reserva = Reserva(id_res, articulo, cliente, hora_inicio, hora_fin)
+            cliente.realizar_reserva(nueva_reserva)
+
+        elif opcion == "5":
+            id_cli = input("ID del cliente: ").strip()
+            cliente = buscar_cliente_por_id(sistema, id_cli)
+            if not cliente or not cliente.reservas:
+                print("Cliente no encontrado o sin reservas.")
+                continue
+
+            for res in cliente.reservas:
+                print(f"  - ID: {res.id_reserva} | {res.articulo.nombre} ({res.hora_inicio} - {res.hora_terminacion})")
+
+            id_res = input("ID de la reserva a modificar: ").strip()
+            reserva_obj = next((r for r in cliente.reservas if r.id_reserva == id_res), None)
+            if not reserva_obj:
+                print("Reserva no encontrada.")
+                continue
+
+            nueva_ini = input("Nueva hora de inicio: ").strip()
+            nueva_fin = input("Nueva hora de terminación: ").strip()
+            reserva_obj.modificar_reserva(nueva_ini, nueva_fin)
+
+        elif opcion == "6":
+            id_cli = input("ID del cliente: ").strip()
+            cliente = buscar_cliente_por_id(sistema, id_cli)
+            if not cliente or not cliente.reservas:
+                print("Cliente no encontrado o sin reservas.")
+                continue
+
+            for res in cliente.reservas:
+                print(f"  - ID: {res.id_reserva} | {res.articulo.nombre} | Estado: {res.estado}")
+
+            id_res = input("ID de la reserva a cancelar: ").strip()
+            reserva_obj = next((r for r in cliente.reservas if r.id_reserva == id_res), None)
+            if not reserva_obj:
+                print("Reserva no encontrada.")
+                continue
+
+            cliente.cancelar_reserva(reserva_obj)
+
+        elif opcion == "7":
+            print("\n=== LISTADO DE RESERVAS ===")
+            sistema.listar_reservas()
+
+        elif opcion == "0":
+            print("Saliendo del sistema...")
+            break
+
+        else:
+            print("Opción no válida. Intenta de nuevo.")
+
+
+
