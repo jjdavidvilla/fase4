@@ -131,6 +131,71 @@ class cliente:
        if reserva in self.reservas: 
           reserva.cancelar_reserva()
           self.reservas.remove(reserva) 
-       
-       
+class sistemareservas:
+   def __init__(self):
+      self.servicio = []
+      self.clientes = []
+
+   def registrar_servicio(self, servicio): 
+      self.servicios.append(servicio)
+      print(f"servicio {servicio.nombre} registrado en el sistema.")
+   
+   def eliminar_servicio(self, servicio): 
+      self.servicios.remove(servicio)
+      print(f"servicio {servicio.nombre} eliminado en el sistema.")
+
+   def registrar_cliente(self, cliente): 
+      self.clientes.append(cliente)
+      print(f"cliente {cliente.nombre_apellido} registrado en el sistema.")
+
+   def eliminar_cliente(self, cliente): 
+      self.clientes.remove(cliente)
+      print(f"cliente {cliente.nombre_apellido} eliminado en el sistema.")
+
+   def buscar_servicio(self, nombre=none):
+      resultados =[]
+      for servicio in self.servicios:
+         if(nombre is none or servicio.nombre == nombre): 
+            resultados.append(servicio)
+      return resultados 
+
+   def listar_reservas(self):
+      for cliente in self.clientes: 
+         for reserva in cliente.reservas:
+            print(f"""reserva {reserva.id_reserva] para el cliente {cliente.nombre_apellido},
+                 para las horas: {reserva.hora_inicio}, hasta: {reserva.hora_terminacion}
+                 estado: {reserva.estado}. """)
+
+    sistema = sistemareservas() 
+
+    servivio1 = servicio("reservas de salas")
+    servicio2 = servicio("alquiler de equipos")
+    servicio3 = servicio("asesorias especializadas")
+
+    sistema.resgistrar_servicio(servicio1)
+    sistema.resgistrar_servicio(servicio2)
+    sistema.resgistrar_servicio(servicio3)
+
+    servicio1.articulos 
+    articulo1 = articulo("sala de presidencial", "premium", 100000)
+    articulo2 = articulo("sala de eventos", "medio", 80000)
+    articulo3 = articulo("sala de eventos", "basico", 60000)
+    articulo4 = articulo("sala de descanso", "premium", 90000)
+    articulo5 = articulo("sala de descanso", "medio", 60000)
+
+    servicio1.añadir_articulo(articulo1)
+    servicio1.añadir_articulo(articulo2)
+    servicio1.añadir_articulo(articulo3)
+    servicio1.añadir_articulo(articulo4)
+    servicio1.añadir_articulo(articulo5)
+
+    servicio2.articulos 
+    articulo1 = articulo("", "premium", 100000)
+    articulo2 = articulo("sala de eventos", "medio", 80000)
+    articulo3 = articulo("sala de eventos", "basico", 60000)
+    articulo4 = articulo("sala de descanso", "premium", 90000)
+    articulo5 = articulo("sala de descanso", "medio", 60000)
+  
     
+     
+     
