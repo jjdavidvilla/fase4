@@ -1,94 +1,94 @@
-### fase4
-fase 4 programacion trabajo en grupo
-1. clase "sofware FJ"
-  **atributos**
-    "servicio" : nombre del servicio
-    "articulos" : funciones a prestar 
-  **métodos**
-    __init__ : costructor de clase
-    añadir_Articulo
-    eliminar_articulo
-    buscar_ articulo
-    mostrar_info 
+### fase 4 programacion trabajo en grupo
+
+###1. clase "sofware FJ"
+    #**atributos**
+    #"servicio" : nombre del servicio
+    #"articulos" : funciones a prestar 
+    #**métodos**
+    #__init__ : costructor de clase
+    #añadir_Articulo
+    #eliminar_articulo
+    #buscar_ articulo
+    #mostrar_info
 
 ### 2. clase "articulo"
-   **atributos**
-   "nombre" : nombre del articulo
-   "tipo" : tipos de servicios interesado simple o personalizado
-   "precio" : precio por hora
-   "disponible" : estado de disponibilidad del servicio 
-   **métodos**
-   __init__ : constructor de clase
-   actualizar_disponibilidad
-   mostrar_info
+   #**atributos**
+   #"nombre" : nombre del articulo
+   #"tipo" : tipos de servicios interesado simple o personalizado
+   #"precio" : precio por hora
+   #"disponible" : estado de disponibilidad del servicio 
+   #**métodos**
+   #__init__ : constructor de clase
+   #actualizar_disponibilidad
+   #mostrar_info
 
 ### 3. clase "reserva"
-   **atributos**
-   "id_reserva" : identificador unico de reserva
-   "articulo"  :  servicio adquirido
-   "cliente"  :  cliente que realiza la reserva
-   "hora_inicio"
-   "hora_terminacion"
-   "estado"
-   **métodos**
-   "__init__" : costructor de la clase
-   "modificar_reserva"
-   "cancelar_reserva"
+   #**atributos**
+   #"id_reserva" : identificador unico de reserva
+   #"articulo"  :  servicio adquirido
+   #"cliente"  :  cliente que realiza la reserva
+   #"hora_inicio"
+   #"hora_terminacion"
+   #"estado"
+   #**métodos**
+   #"__init__" : costructor de la clase
+   #"modificar_reserva"
+   #"cancelar_reserva"
 
    
 ### 4. clase "cliente" 
-     **atributos**
-   "id_cliente"
-   "nombre"
-   "email"
-   "reservas"
-    **métodos**
-   "__init__" : costructor de la clase
-   "realizar_reserva"
-   "cancelar_reserva"
+    # **atributos**
+    #"id_cliente"
+    #"nombre"
+    #"email"
+    #"reservas"
+    #**métodos**
+    #"__init__" : costructor de la clase
+    #"realizar_reserva"
+    #"cancelar_reserva"
 
-### 5 clase "sistema de reserva" 
-    **atributos**
-    "servivios" : lista de servicios en el sistema
-    "clientes"  : lista de clientes registrados 
-    **métodos**
-    "__init__" : costructor de la clase
-    "registrar_servicio" : añade un nuevo servicio al sistema
-    "eliminar_servicio" 
-    "registrar_cliente"
-    "eliminar_cliente"
-    "buscar_servicio"
-    "listar_reservas" : muestra todas las reservas realizadas 
+### (5 clase "sistema de reserva" 
+        #**atributos**
+        #"servivios" : lista de servicios en el sistema
+        #"clientes"  : lista de clientes registrados 
+        # **métodos**
+        # "__init__" : costructor de la clase
+        # "registrar_servicio" : añade un nuevo servicio al sistema
+        # "eliminar_servicio" 
+        # "registrar_cliente"
+        # "eliminar_cliente"
+        # "buscar_servicio"
+        # "listar_reservas" : muestra todas las reservas realizadas)
 
 class servicio:
-    def __init__(self, servicio):
-       self.servicio = servicio
+    def __init__(self, nombre):
+       self.nombre = nombre
        self.articulos = []
 
     def añadir_articulo(self, articulo):
         self.articulos.append(articulo)
-        print(f"articulo {articulo.nombre} añadido al sofware FJ en {self.servicio}.") 
+        print(f"articulo {articulo.nombre} añadido al sofware FJ en {self.nombre}.") 
         
-    def eliminar_articulo(self, articulo)
+    def eliminar_articulo(self, articulo):
         self.articulos.remove(articulo)
-        print(f"articulo {articulo.nombre} eliminado del sofware FJ en {self.servicio}.") 
+        print(f"articulo {articulo.nombre} eliminado del sofware FJ en {self.nombre}.") 
 
-    def buscar_articulo(self, tipo=None, precio_max=none):
+    def buscar_articulo(self, tipo=None, precio_max=None):
         resultados = []
         for articulo in self.articulos: 
-            if (tipo is none or articulo.tipo == tipo) and (precio_max is None or articulo.precio <= precio_max): 
+            if (tipo is None or articulo.tipo == tipo) and (precio_max is None or articulo.precio <= precio_max): 
                resultados.append(articulo)
         return resultados 
 
     def mostrar_info(self):
-        return f"servicio {self.servicio}"
+        return f"servicio {self.nombre}"
 
 class articulo: 
     def __init__(self, nombre, tipo, precio):
        self.nombre = nombre
        self.tipo = tipo 
        self.precio = precio 
-       self.disponible = true 
+       self.disponible = True    
 
     def actualizar_disponibilidad(self, disponible):
        self.disponible = disponible 
@@ -98,14 +98,14 @@ class articulo:
     def mostrar_info(self):
        return f"ariculo {self.nombre}, tipo: {self.tipo}, precio: {self.precio} por hora" 
 
-class reserva:
+class Reserva:
    def __init__(self, id_reserva, articulo, cliente, hora_inicio, hora_terminacion):
       self.id_reserva = id_reserva
       self.articulo = articulo
       self.cliente = cliente
       self.hora_inicio = hora_inicio
       self.hora_terminacion = hora_terminacion 
-
+      self.estado = "pendiente"  
    def modificar_reserva(self, nueva_hora_inicio, nueva_hora_terminacion):
       self.hora_inicio = nueva_hora_inicio
       self.hora_terminacion = nueva_hora_terminacion
@@ -115,108 +115,112 @@ class reserva:
       self.estado = "cancelada"
       print(f"reserva {self.id_reserva} cancelada. ")
 
-class cliente: 
-   def __init__(self, id_cliente, nombre_apellido, email):
-       self.id_cliente = id_cliente
-       self.nombre_apellido = nombre_apellido
-       self.email = email 
-       self.reservas = [] 
+class Cliente: 
+    def __init__(self, id_cliente, nombre_apellido, email):
+
+        self.id_cliente = id_cliente
+        self.nombre_apellido = nombre_apellido
+        self.email = email 
+        self.reservas = [] 
 
     def realizar_reserva(self, reserva): 
-       self.reservas.append(reserva)
-       reserva.estado = "confirmada" 
-       print(f"""reserva {reserva.id_reserva} realizada por {self.nombre_apellido} para el articulo {reserva.articulo.nombre}.""")
+        if not reserva.articulo.disponible:
+            print(f"articulo {reserva.articulo.nombre} no disponible para reserva.")
+            return 
+        self.reservas.append(reserva)
+        reserva.estado = "confirmada" 
+        reserva.articulo.actualizar_disponibilidad(False)
+        print(f"""reserva {reserva.id_reserva} realizada por {self.nombre_apellido} para el articulo {reserva.articulo.nombre}.""")
 
+        return True 
+    
     def cancelar_reserva(self, reserva): 
-       if reserva in self.reservas: 
-          reserva.cancelar_reserva()
-          self.reservas.remove(reserva) 
+        if reserva in self.reservas: 
+            reserva.cancelar_reserva()
+            self.reservas.remove(reserva) 
+
 class sistemareservas:
-   def __init__(self):
-      self.servicio = []
-      self.clientes = []
+    def __init__(self):
+        self.servicio = []
+        self.clientes = []
 
-   def registrar_servicio(self, servicio): 
-      self.servicios.append(servicio)
-      print(f"servicio {servicio.nombre} registrado en el sistema.")
+    def registrar_servicio(self, servicio): 
+        self.servicio.append(servicio)
+        print(f"servicio {servicio.nombre} registrado en el sistema.")
    
-   def eliminar_servicio(self, servicio): 
-      self.servicios.remove(servicio)
-      print(f"servicio {servicio.nombre} eliminado en el sistema.")
+    def eliminar_servicio(self, servicio): 
+        if servicio in self.servicio:
+            self.servicio.remove(servicio)
+            print(f"servicio {servicio.nombre} eliminado en el sistema.")
+        else:
+            print(f"servicio {servicio.nombre} no encontrado en el sistema.")
+    def registrar_cliente(self, cliente): 
+        self.clientes.append(cliente)
+        print(f"cliente {cliente.nombre_apellido} registrado en el sistema.")
 
-   def registrar_cliente(self, cliente): 
-      self.clientes.append(cliente)
-      print(f"cliente {cliente.nombre_apellido} registrado en el sistema.")
+    def eliminar_cliente(self, cliente): 
+        if cliente in self.clientes:
+            self.clientes.remove(cliente)
+            print(f"cliente {cliente.nombre_apellido} eliminado en el sistema.")
+        else:
+            print(f"cliente {cliente.nombre_apellido} no encontrado en el sistema.")
+    def buscar_servicio(self, nombre=None):
+        resultados =[]
+        for servicio in self.servicio:
+            if(nombre is None or servicio.nombre == nombre): 
+                resultados.append(servicio)
+        return resultados 
 
-   def eliminar_cliente(self, cliente): 
-      self.clientes.remove(cliente)
-      print(f"cliente {cliente.nombre_apellido} eliminado en el sistema.")
+    def listar_reservas(self):
+        for cliente in self.clientes: 
+            for reserva in cliente.reservas:
+                print(f"""reserva {reserva.id_reserva} para el cliente {cliente.nombre_apellido},
+                    para las horas: {reserva.hora_inicio}, hasta: {reserva.hora_terminacion}
+                    estado: {reserva.estado}. """)
 
-   def buscar_servicio(self, nombre=None):
-      resultados =[]
-      for servicio in self.servicios:
-         if(nombre is none or servicio.nombre == nombre): 
-            resultados.append(servicio)
-      return resultados 
+sistema = sistemareservas() 
 
-   def listar_reservas(self):
-      for cliente in self.clientes: 
-         for reserva in cliente.reservas:
-            print(f"""reserva {reserva.id_reserva] para el cliente {cliente.nombre_apellido},
-                 para las horas: {reserva.hora_inicio}, hasta: {reserva.hora_terminacion}
-                 estado: {reserva.estado}. """)
+servicio1 = servicio("reservas de salas")
+servicio2 = servicio("alquiler de equipos")
+servicio3 = servicio("asesorias especializadas")
 
-    sistema = sistemareservas() 
+sistema.registrar_servicio(servicio1)
+sistema.registrar_servicio(servicio2)
+sistema.registrar_servicio(servicio3)
 
-    servivio1 = servicio("reservas de salas")
-    servicio2 = servicio("alquiler de equipos")
-    servicio3 = servicio("asesorias especializadas")
+servicio1.articulos 
+articulo1 = articulo("sala de presidencial", "premium", 100000)
+articulo2 = articulo("sala de eventos", "medio", 80000)
+articulo3 = articulo("sala de eventos", "basico", 60000)
+articulo4 = articulo("sala de descanso", "premium", 90000)
+articulo5 = articulo("sala de descanso", "medio", 60000)
 
-    sistema.resgistrar_servicio(servicio1)
-    sistema.resgistrar_servicio(servicio2)
-    sistema.resgistrar_servicio(servicio3)
+for art in [articulo1, articulo2, articulo3, articulo4, articulo5]:
+    servicio1.añadir_articulo(art)
 
-    servicio1.articulos 
-    articulo1 = articulo("sala de presidencial", "premium", 100000)
-    articulo2 = articulo("sala de eventos", "medio", 80000)
-    articulo3 = articulo("sala de eventos", "basico", 60000)
-    articulo4 = articulo("sala de descanso", "premium", 90000)
-    articulo5 = articulo("sala de descanso", "medio", 60000)
-
-    servicio1.añadir_articulo(articulo1)
-    servicio1.añadir_articulo(articulo2)
-    servicio1.añadir_articulo(articulo3)
-    servicio1.añadir_articulo(articulo4)
-    servicio1.añadir_articulo(articulo5)
-
-    servicio2.articulos 
+servicio2.articulos 
     
-    equipo1 = Articulo("Proyector 4K", "personalizado", 45000)
-    equipo2 = Articulo("Portátil corporativo", "simple", 60000)
-    equipo3 = Articulo("portatil Mac", "personalizado", 75000)
-    equipo4 = Articulo("impresora cartucho", "simple", 30000)
-    equipo5 = articulo("impresora laser", "medio", 40000)
+equipo1 = articulo("Proyector 4K", "personalizado", 45000)
+equipo2 = articulo("Portátil corporativo", "simple", 60000)
+equipo3 = articulo("portatil Mac", "personalizado", 75000)
+equipo4 = articulo("impresora cartucho", "simple", 30000)
+equipo5 = articulo("impresora laser", "medio", 40000)
 
-    servicio2.añadir_articulo(equipo1)
-    servicio2.añadir_articulo(equipo2)
-    servicio2.añadir_articulo(equipo3)
-    servicio2.añadir_articulo(equipo4)
-    servicio2.añadir_articulo(equipo5)   
+for equipo in [equipo1, equipo2, equipo3, equipo4, equipo5]:
+    servicio2.añadir_articulo(equipo)   
 
-    servicio1.articulos 
-    asesoria1 = articulo("asesoria empresarial", "premium", 100000)
-    asesoria2 = articulo("asesoria laboral", "medio", 80000)
-    asesoria3 = articulo("asesoria educativa", "basico", 60000)
-    asesoria4 = articulo("asesoria judicial", "premium", 90000)
+servicio1.articulos 
+asesoria1 = articulo("asesoria empresarial", "premium", 100000)
+asesoria2 = articulo("asesoria laboral", "medio", 80000)
+asesoria3 = articulo("asesoria educativa", "basico", 60000)
+asesoria4 = articulo("asesoria judicial", "premium", 90000)
     
 
-    servicio3.añadir_articulo(asesoria1)
-    servicio3.añadir_articulo(asesoria2)
-    servicio3.añadir_articulo(asesoria3)
-    servicio3.añadir_articulo(asesoria4)
+for asesoria in [asesoria1, asesoria2, asesoria3, asesoria4]:
+    servicio3.añadir_articulo(asesoria)
 
 
-    def mostrar_menu():
+def mostrar_menu():
     print("\n=== SISTEMA DE RESERVAS - SOFTWARE FJ ===")
     print("1. Listar servicios y artículos")
     print("2. Buscar artículos por tipo y/o precio máximo")
@@ -231,7 +235,7 @@ class sistemareservas:
 def seleccionar_articulo(sistema):
     articulos_disponibles = []
     indice = 1
-    for serv in sistema.servicios:
+    for serv in sistema.servicio:
         for art in serv.articulos:
             articulos_disponibles.append((serv, art))
             estado = "Disponible" if art.disponible else "No disponible"
@@ -270,7 +274,7 @@ def ejecutar_menu(sistema):
         opcion = input("Elige una opción: ").strip()
 
         if opcion == "1":
-            for serv in sistema.servicios:
+            for serv in sistema.servicio:
                 print(f"\n--- {serv.mostrar_info()} ---")
                 for art in serv.articulos:
                     print("  *", art.mostrar_info())
@@ -377,6 +381,8 @@ def ejecutar_menu(sistema):
 
         else:
             print("Opción no válida. Intenta de nuevo.")
+if __name__ == "__main__":
+    ejecutar_menu(sistema) 
 
 
 
